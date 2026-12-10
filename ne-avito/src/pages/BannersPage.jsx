@@ -66,15 +66,15 @@ export default function BannersPage() {
     }
 
     fetch(url)
-      .then((response) => {
+      .then(async (response) => {
         if (!response.ok) {
-          const errorText = response.text();
+          const errorText = await response.text();
 
           let errorMessage;
 
           try {
             const errorJson = JSON.parse(errorText);
-            errorMessage = JSON.stringify(errorJson, null, 2);
+            errorMessage = errorJson.message || errorJson.code;
           } catch {
             errorMessage = errorText;
           }

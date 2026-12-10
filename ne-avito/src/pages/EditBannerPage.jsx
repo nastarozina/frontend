@@ -7,7 +7,7 @@ import { useAuth } from "react-oidc-context";
 
 export default function EditBannerPage() {
     const { bannerId } = useParams();
-    const [banner, setBanner] = useState(null);
+    const [_, setBanner] = useState(null);
     const [name, setName] = useState("");
       const [description, setDescription] = useState("");
       const [categories, setCategories] = useState([]);
@@ -116,6 +116,7 @@ export default function EditBannerPage() {
     
         if (!selectedCategory) {
           setError("Выберите категорию");
+          return;
         }
     
         try {

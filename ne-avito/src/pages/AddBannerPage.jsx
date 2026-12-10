@@ -35,13 +35,25 @@ export default function AddBannerPage() {
 
   useEffect(() => {
     fetch(CATEGORY_API)
-      .then((response) => response.json())
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(
+            `Ошибка при загрузке категорий - ${response.status} ${response.statusText}`,
+          );
+        }
+
+        return response.json();
+      })
       .then((data) => {
         setCategories(data);
+      })
+      .catch((err) => {
+        setError(err.message);
       });
   }, []);
 
   const categoriesByParent = useMemo(() => {
+    if (categories.length == 0) return;
     const map = new Map();
 
     categories.forEach((category) => {
@@ -57,7 +69,7 @@ export default function AddBannerPage() {
     return map;
   }, [categories]);
 
-  const mainCategories = categoriesByParent.get(null) ?? [];
+  const mainCategories = categoriesByParent?.get(null) ?? [];
 
   async function createBanner(event) {
     event.preventDefault();
@@ -81,6 +93,7 @@ export default function AddBannerPage() {
 
     if (!selectedCategory) {
       setError("Выберите категорию");
+      return;
     }
 
     try {
