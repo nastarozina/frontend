@@ -50,11 +50,12 @@
     height: 45px;
     border-radius: 50%;
     background-color: #85838A;
+    color: var(--bg);
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 18px;
-    font-weight: bold;
+    font-weight: 600;
     margin-right: 15px;
     flex-shrink: 0;
 }
@@ -150,7 +151,7 @@
 
 .chat-user-info h3 {
     margin: 0;
-    font-size: 17px;
+    font-size: 18px;
 }
 
 .close-chat-btn {
