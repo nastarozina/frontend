@@ -1,5 +1,23 @@
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import "./styles/CategoryItem.css";
+
+const subtreeContains = (categoriesByParent, rootId, targetId) => {
+  if (!targetId) return false;
+
+  const stack = [rootId];
+
+  while (stack.length > 0) {
+    const id = stack.pop();
+
+    for (const child of categoriesByParent?.get(id) ?? []) {
+      if (child.id === targetId) return true;
+
+      stack.push(child.id);
+    }
+  }
+
+  return false;
+};
 
 export default function CategoryItem({
   category,
@@ -7,9 +25,18 @@ export default function CategoryItem({
   selectedCategory,
   onSelect,
 }) {
-  const [isExpanded, setIsExpanded] = useState(false);
-
   const children = categoriesByParent.get(category.id) ?? [];
+
+  const containsSelected = useMemo(
+    () => subtreeContains(categoriesByParent, category.id, selectedCategory),
+    [categoriesByParent, category.id, selectedCategory],
+  );
+
+  const [isExpanded, setIsExpanded] = useState(containsSelected);
+
+  useEffect(() => {
+    if (containsSelected) setIsExpanded(true);
+  }, [containsSelected]);
 
   return (
     <div
