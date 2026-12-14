@@ -1,7 +1,7 @@
 import { useSearchParams } from "react-router-dom";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useAuth } from "react-oidc-context";
-import { CHAT_API } from "../constants";   
+import { CHAT_API, USER_API } from "../constants";   
 import { MdSend } from 'react-icons/md';
 import "./styles/ChatsPage.css";
 
@@ -9,6 +9,73 @@ const CHATS_PAGE_SIZE = 20;
 const MESSAGES_PAGE_SIZE = 30;
 
 const isTempChat = (chat) => Boolean(chat?.id && String(chat.id).startsWith("temp-"));
+
+const usersCache = new Map();
+
+function fetchUser(userId) {
+    if (!userId) return Promise.resolve(null);
+
+    const cached = usersCache.get(userId);
+    if (cached) return cached;
+
+    const request = fetch(`${USER_API}/${encodeURIComponent(userId)}`)
+        .then((response) => {
+            if (!response.ok) throw new Error(`Failed to fetch user ${userId}`);
+            return response.json();
+        })
+        .catch((error) => {
+            console.error("Error fetching user:", error);
+            usersCache.delete(userId);
+            return null;
+        });
+
+    usersCache.set(userId, request);
+    return request;
+}
+
+function getUserFullName(user) {
+    if (!user) return "";
+    return [user.firstName, user.lastName].filter(Boolean).join(" ").trim();
+}
+
+
+function useUserNames(userIds) {
+    const [names, setNames] = useState({});
+    const idsKey = [...new Set(userIds.filter(Boolean))].sort().join(",");
+
+    useEffect(() => {
+        if (!idsKey) return;
+
+        let cancelled = false;
+
+        Promise.all(
+            idsKey.split(",").map((id) =>
+                fetchUser(id).then((user) => [id, getUserFullName(user)]),
+            ),
+        ).then((entries) => {
+            if (cancelled) return;
+
+            setNames((prev) => {
+                const next = { ...prev };
+                let changed = false;
+
+                for (const [id, name] of entries) {
+                    if (!name || next[id] === name) continue;
+                    next[id] = name;
+                    changed = true;
+                }
+
+                return changed ? next : prev;
+            });
+        });
+
+        return () => {
+            cancelled = true;
+        };
+    }, [idsKey]);
+
+    return names;
+}
 
 export default function ChatsPage() {
     const [searchParams, setSearchParams] = useSearchParams();
@@ -48,6 +115,17 @@ export default function ChatsPage() {
     const messagesSinceRef = useRef(null);
 
     const selectedChatId = selectedChat?.id ?? null;
+
+    const chatUserIds = useMemo(() => {
+        const ids = chats.map((chat) => chat.userId);
+        if (selectedChat?.userId) ids.push(selectedChat.userId);
+        return ids;
+    }, [chats, selectedChat]);
+
+    const userNames = useUserNames(chatUserIds);
+
+    const getUserName = (chat) =>
+        (chat?.userId && userNames[chat.userId]) || "Пользователь";
 
     useEffect(() => {
         selectedChatRef.current = selectedChat;
@@ -449,12 +527,10 @@ export default function ChatsPage() {
                 className={`chat-item ${selectedChat?.id === chat.id ? "active" : ""}`}
                 onClick={() => setSelectedChat(chat)}
               >
-                <div className="chat-avatar"></div>
+                <div className="chat-avatar">{getUserName(chat)[0]}</div>
                 <div className="chat-info">
                   <div className="chat-name-row">
-                    <span className="chat-name">
-                      {chat.userId}
-                    </span>
+                    <span className="chat-name">{getUserName(chat)}</span>
                     <span className="chat-time">
                       {formatTime(chat.lastMessageAt)}
                     </span>
@@ -488,7 +564,7 @@ export default function ChatsPage() {
                   ←
                 </button>
                 <div className="chat-user-info">
-                  <h3>{ selectedChat.userId}</h3>
+                  <h3>{getUserName(selectedChat)}</h3>
                 </div>
                 <button
                   className="close-chat-btn"
@@ -517,9 +593,7 @@ export default function ChatsPage() {
 
                     {messages.length === 0 ? (
                       <div className="empty-chat-placeholder">
-                        <p>
-                          Начните общение с { selectedChat.userId}
-                        </p>
+                        <p>Начните общение с {getUserName(selectedChat)}</p>
                       </div>
                     ) : (
                       messages.map((msg) => (
