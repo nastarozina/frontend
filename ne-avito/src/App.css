@@ -9,7 +9,8 @@
 .main-content {
   flex: 1; /* Ключевое свойство! Занимает всё доступное пространство */
   margin: 0 auto;
-  padding: 0 150px;
+  padding: 0 clamp(16px, 5vw, 80px);
   width: 100%;
-  box-sizing: border-box;
+  max-width: 1600px;
+  min-width: 0;
 }

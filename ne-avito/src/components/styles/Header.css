@@ -1,14 +1,14 @@
 .header {
   background-color: var(--social-bg);
-  padding: 1rem 2rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
   position: sticky;
   z-index: 100;
   top: 0;
-  padding: 25px 150px;
+  padding: 25px clamp(16px, 5vw, 80px);
   box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  gap: 20px
 }
 
 .header .logo {
@@ -20,16 +20,23 @@
 
 .header .nav {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 20px;
 }
 
 /* Стили для ссылок навигации */
 .nav a {
   color: var(--text);
+  text-align: left;
   font-size: 17px;
   transition: color 0.3s;
 }
 
+.user-block {
+  text-align: left;
+}
+
 .active-link {
-    font-weight: bold;
+  font-weight: bold;
 }

@@ -132,7 +132,6 @@ export default function BannersPage() {
               ? banners.map((banner) => (
                   <div className="banner" key={banner.id}>
                     <HorizontalPhotoGallery
-                      imageSize={230}
                       photos={banner.images}
                     />
                     <Link to={`/banner/${banner.id}`} className="name_banner">

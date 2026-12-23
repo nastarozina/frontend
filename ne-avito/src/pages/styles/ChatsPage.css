@@ -2,7 +2,7 @@
     display: flex;
     height: calc(100vh - 150px);
     max-width: 1200px;
-    margin: 20px auto;
+    margin: 0px auto;
     background-color: var(--bg);
     border-radius: 2px;
     overflow: hidden;
@@ -252,12 +252,12 @@
 
 .chat-input-area input {
     flex: 1;
-    padding: 12px 15px;
+    padding: 22px 15px;
     border-radius: 14px;
     outline: none;
     font-size: 14px;
     transition: border-color 0.2s;
-    padding-right: 44px; 
+    padding-right: 44px;
 }
 
 .chat-input-area button {
@@ -300,6 +300,7 @@
         margin: 0;
         border-radius: 0;
         border: none;
+        max-height: 490px;
     }
 
     .chats-sidebar {

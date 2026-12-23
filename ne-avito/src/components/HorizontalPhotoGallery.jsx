@@ -3,7 +3,7 @@ import useEmblaCarousel from "embla-carousel-react";
 import PhotoContainer from "./PhotoContainer";
 import "./styles/HorizontalPhotoGallery.css";
 
-export default function HorizontalPhotoGallery({ photos: galleryPhotos, imageSize }) {
+export default function HorizontalPhotoGallery({ photos: galleryPhotos }) {
   const [emblaRef, emblaApi] = useEmblaCarousel({
     loop: false,
     align: "center",
@@ -43,7 +43,6 @@ export default function HorizontalPhotoGallery({ photos: galleryPhotos, imageSiz
         <div className="gallery-wrapper">
           <div
             className="embla"
-            style={{ "--image-size": `${imageSize}px` }}
             ref={emblaRef}
           >
             <div className="embla__container">

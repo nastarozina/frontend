@@ -47,9 +47,9 @@ export default function Header() {
           )}
 
           {auth.isAuthenticated ? (
-            <div>
+            <div className="user-block">
               {auth.user?.profile.name}
-              <button onClick={() => void auth.signoutSilent()}>Log out</button>
+              <button onClick={() => void auth.signoutSilent()}>Выйти</button>
             </div>
           ) : (
             <Link onClick={() => void auth.signinRedirect()}>Войти</Link>
