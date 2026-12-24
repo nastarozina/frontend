@@ -6,9 +6,9 @@ import App from './App.jsx'
 import './index.css'
 
 const oidcConfig = {
-  authority: "http://localhost:8080/api/auth/realms/test",
-  client_id: "frontend",
-  redirect_uri: "http://localhost:5173/",
+  authority: import.meta.env.VITE_OIDC_AUTHORITY,
+  client_id: import.meta.env.VITE_OIDC_CLIENT_ID || "frontend",
+  redirect_uri: import.meta.env.VITE_OIDC_REDIRECT_URI || `${window.location.origin}/`,
   scope: "openid email profile",
   response_type: "code",
   onSigninCallback: () => {

@@ -1,6 +1,6 @@
 export const APP_NAME = "NeAvito";
 
-const GATEWAY_HOST = "http://localhost:8080";
+const GATEWAY_HOST = import.meta.env.VITE_GATEWAY_URL;
 
 export const BANNER_API = `${GATEWAY_HOST}/api/banner`;
 export const CATEGORY_API = `${GATEWAY_HOST}/api/category`;
