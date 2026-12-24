@@ -46,7 +46,7 @@ export default function HorizontalPhotoGallery({ photos: galleryPhotos }) {
             ref={emblaRef}
           >
             <div className="embla__container">
-              {galleryPhotos.map((photo) => (
+              {galleryPhotos.filter(photo => photo.size > 0).map((photo) => (
                 <div className="embla__slide" key={photo.id}>
                   <PhotoContainer photo={photo} />
                 </div>
