@@ -12,17 +12,31 @@ export default function BannerPage() {
     const { bannerId } = useParams();
     const navigate = useNavigate();
     const [banner, setBanner] = useState(null);
+    const [isNotFound, setIsNotFound] = useState(false);
 
     useEffect(() => {
+      setBanner(null);
+      setIsNotFound(false);
       fetch(`${BANNER_API}/${bannerId}`)
-        .then((response) => response.json())
+        .then((response) => {
+          if (response.status == 404) {
+            setIsNotFound(true);
+            return null;
+          }
+          return response.json();
+        })
         .then((data) => {
           setBanner(data);
-        });
+        })
+        .catch((error) => console.error("Ошибка загрузки:", error));
     }, [bannerId]);
 
+    if (isNotFound) {
+      return <h1>Страница не найдена (404)</h1>;
+    }
+
     if (!banner) {
-        return <div>Loading...</div>;
+        return <div>Загрузка...</div>;
     }
 
     // Функция для перехода в чат
@@ -48,7 +62,7 @@ export default function BannerPage() {
           ))}
         </div>
         <div className="banner-block">
-          <HorizontalPhotoGallery imageSize={500} photos={banner.images} />
+          <HorizontalPhotoGallery photos={banner.images} />
           <div className="text-block">
             <h2>{banner.name}</h2>
 

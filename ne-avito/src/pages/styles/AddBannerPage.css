@@ -1,7 +1,8 @@
 .page-container {
-    max-width: 75%;
-    margin-left: 160px;
-    margin-top: 40px;
+  width: 100%;
+  max-width: 900px;
+  min-width: 0;
+  margin: 40px auto 0;
 }
 
 .categories-block {
@@ -87,7 +88,7 @@ input {
   border: none;
   border-radius: 7px;
   height: 20px;
-  padding: 10px 10px;
+  padding: 20px 10px;
 }
 
 textarea {
